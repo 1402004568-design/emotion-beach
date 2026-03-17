@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>情绪海滩 Emotional Beach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">EMOTIONAL BEACH</p>
+        <h1>情绪海滩</h1>
+        <p class="subtitle">每一种情绪，都会被潮水带上岸。好的会变成完整贝壳，坏的会留下破碎痕迹。</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-btn" id="resetBtn">重置海滩</button>
+        <button class="primary-btn" id="shareBtn">保存这片海滩</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="scene-card">
+        <div class="scene-header">
+          <div>
+            <h2>今日海岸</h2>
+            <p>点击破碎贝壳清理坏情绪，也可以留下你的好心情。</p>
+          </div>
+          <button class="secondary-btn" id="openPositiveModalBtn">+ 留下一个好情绪</button>
+        </div>
+
+        <div class="beach-scene" id="beachScene">
+          <div class="sky"></div>
+          <div class="sun-glow"></div>
+          <div class="sea sea-back"></div>
+          <div class="sea sea-front"></div>
+          <div class="sand"></div>
+          <div id="shellLayer" class="shell-layer"></div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="panel-block stats-block">
+          <h3>海滩状态</h3>
+          <div class="metric">
+            <div class="metric-label-row">
+              <span>整洁度</span>
+              <strong id="cleanlinessText">60%</strong>
+            </div>
+            <div class="progress-bar"><div id="cleanlinessBar" class="progress-fill clean"></div></div>
+          </div>
+          <div class="metric">
+            <div class="metric-label-row">
+              <span>美丽值</span>
+              <strong id="beautyText">40%</strong>
+            </div>
+            <div class="progress-bar"><div id="beautyBar" class="progress-fill beauty"></div></div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span>已清理</span>
+              <strong id="cleanCountText">0</strong>
+            </div>
+            <div class="stat-item">
+              <span>已留下</span>
+              <strong id="positiveCountText">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-block intro-block">
+          <h3>产品说明</h3>
+          <p>这是一片收纳情绪的海滩。</p>
+          <ul>
+            <li><strong>完整贝壳</strong>：代表值得被留下的好情绪</li>
+            <li><strong>破碎贝壳</strong>：代表需要被整理的坏情绪</li>
+            <li>你的目标是让这片海滩更整洁，也更明亮</li>
+          </ul>
+        </section>
+        <section class="panel-block quote-block">
+          <h3>今日提示</h3>
+          <p id="encourageText">有些坏情绪，不必一直停在岸上。</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="negativeModal">
+    <div class="modal-backdrop" data-close="negativeModal"></div>
+    <div class="modal-content small">
+      <button class="close-btn" data-close="negativeModal">×</button>
+      <p class="modal-tag">破碎贝壳</p>
+      <h3 id="negativeEmotionTitle">焦虑</h3>
+      <p class="modal-body" id="negativeEmotionBody">总觉得还有很多事情没做完。</p>
+      <p class="modal-helper">它已经被潮水磨损很久了。你愿意轻轻把它拾起来吗？</p>
+      <div class="modal-actions">
+        <button class="ghost-btn" data-close="negativeModal">暂时放着</button>
+        <button class="primary-btn" id="confirmCleanBtn">清理它</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="positiveModal">
+    <div class="modal-backdrop" data-close="positiveModal"></div>
+    <div class="modal-content">
+      <button class="close-btn" data-close="positiveModal">×</button>
+      <p class="modal-tag">完整贝壳</p>
+      <h3>留下一个好情绪</h3>
+      <p class="modal-helper">把今天的一点光，留在海滩上吧。</p>
+      <label class="field-label" for="positiveInput">今天发生了什么美好的事？</label>
+      <textarea id="positiveInput" maxlength="60" placeholder="比如：今天下班时的晚霞特别漂亮。"></textarea>
+
+      <div class="tag-picker">
+        <button class="tag-btn" data-tag="开心">开心</button>
+        <button class="tag-btn" data-tag="平静">平静</button>
+        <button class="tag-btn" data-tag="感动">感动</button>
+        <button class="tag-btn" data-tag="期待">期待</button>
+        <button class="tag-btn" data-tag="放松">放松</button>
+        <button class="tag-btn" data-tag="被爱">被爱</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="ghost-btn" data-close="positiveModal">取消</button>
+        <button class="primary-btn" id="createPositiveBtn">生成贝壳</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="shareModal">
+    <div class="modal-backdrop" data-close="shareModal"></div>
+    <div class="modal-content">
+      <button class="close-btn" data-close="shareModal">×</button>
+      <p class="modal-tag">分享结果</p>
+      <h3>今天的情绪海滩整理完成</h3>
+      <div class="share-card">
+        <p>你今天清理了 <strong id="shareCleanCount">0</strong> 枚坏情绪贝壳</p>
+        <p>你留下了 <strong id="sharePositiveCount">0</strong> 枚完整贝壳</p>
+        <p>整洁度：<strong id="shareCleanliness">60%</strong></p>
+        <p>美丽值：<strong id="shareBeauty">40%</strong></p>
+      </div>
+      <div class="share-link-block">
+        <p class="share-link-title">分享链接</p>
+        <div class="share-link-row">
+          <input id="shareLinkInput" class="share-link-input" type="text" readonly />
+          <button class="secondary-btn" id="copyLinkBtn">复制链接</button>
+        </div>
+        <p class="modal-helper subtle">链接会把当前海滩状态打包在地址栏里（包含你写下的文字，仅用于 demo 分享）。</p>
+      </div>
+      <p class="modal-helper">这片海滩，因为你多了一点光。你可以直接截图分享这个页面。</p>
+      <div class="modal-actions">
+        <button class="ghost-btn" data-close="shareModal">继续整理海滩</button>
+        <button class="primary-btn" id="copySummaryBtn">复制总结文案</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
